@@ -1,0 +1,23 @@
+{
+  "titulo": "CONCURSO NAVIDEÑO: VENIALBO SE VISTE DE NAVIDAD",
+  "fecha": "2026-12-01",
+  "categoria": "fiestas",
+  "organiza": "web-static/content/servicios/asociacion-venialbense-para-las-artes-escenicas-avae.json",
+  "destacada": true,
+  "activa": true,
+  "novedad_hasta": "2026-12-15",
+  "imagen_url": "/media/imagenes/venialbo-brilla-esta-navidad.png",
+  "contenido": "El objetivo de este concurso es **llenar Venialbo de ambiente navideño**, animando a los vecinos a decorar sus viviendas y espacios visibles desde la calle. Queremos fomentar la participación, la creatividad y la ilusión de disfrutar juntos de la Navidad.\n\nInscríbete desde el siguiente [**enlace**](https://forms.gle/nJBmKxVZyT7pEDMVA) hasta el **10 de diciembre** pero puedes terminar tu decoración hasta el 15 de diciembre.",
+  "galeria": [
+    {
+      "imagen": "/media/imagenes/bases-concurso-venialbo-se-viste-de-navidad.jpg",
+      "pie": "Bases del concurso"
+    }
+  ],
+  "documentos": [
+    {
+      "archivo": "/media/documentos/bases-concurso-decoracion-fachadas-navidad-2026.pdf",
+      "titulo": "Bases del concurso"
+    }
+  ]
+}
