@@ -1,9 +1,8 @@
 {
-  "titulo": "Misas mes de noviembre",
+  "titulo": "Misas mes de diciembre",
   "tipo": "informacion",
-  "imagen_url": "/media/imagenes/misas-mes-de-noviembre-2.jpg",
-  "fecha_publicacion": "2026-10-28T10:56",
-  "fecha_caducidad": "2026-11-29",
-  "hora_caducidad": "13:00",
+  "imagen_url": "/media/imagenes/misas-mes-de-diciembre.jpg",
+  "fecha_publicacion": "2026-12-02T10:56",
+  "fecha_caducidad": "2026-12-28",
   "activo": true
 }
