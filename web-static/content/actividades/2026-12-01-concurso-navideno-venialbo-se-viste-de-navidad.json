@@ -1,6 +1,7 @@
 {
   "titulo": "Concurso navideño: VENIALBO SE VISTE DE NAVIDAD",
   "fecha": "2026-12-01",
+  "fecha_fin": "2026-12-15",
   "categoria": "fiestas",
   "organiza": "web-static/content/servicios/asociacion-venialbense-para-las-artes-escenicas-avae.json",
   "destacada": true,
