@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button, Modal, Typography } from "antd";
-import { FacebookFilled, GoogleOutlined, PictureOutlined } from "@ant-design/icons";
+import { FacebookFilled, GoogleOutlined, InstagramFilled, PictureOutlined } from "@ant-design/icons";
 import { formatFecha } from "../../config";
 import { haCaducado } from "../../datos";
 import { useCierreConAtras } from "./useCierreConAtras";
@@ -22,7 +22,17 @@ const driveHasta = (desde?: string | null): string | null => {
   return `${fin.getFullYear()}-${dosCifras(fin.getMonth() + 1)}-${dosCifras(fin.getDate())}`;
 };
 
-// «Ver más fotos» de una noticia o una actividad: en Facebook, en Drive o en los dos.
+// El campo se llama album_facebook, pero también vale un enlace de Instagram: el botón
+// sale de la dirección. Lo que no es de Instagram se trata como Facebook, como antes.
+const esInstagram = (url: string) => {
+  try {
+    return /(^|\.)instagram\.com$/.test(new URL(url).hostname);
+  } catch {
+    return false;
+  }
+};
+
+// «Ver más fotos» de una noticia o una actividad: en Facebook o Instagram, en Drive o en los dos.
 // Mucha gente no tiene Facebook y no puede ver el álbum, de ahí el de Drive. Antes de
 // abrir Drive se avisa de hasta cuándo estarán las fotos; pasado ese día el botón se
 // quita solo, al visitar, sin volver a publicar la web.
@@ -31,7 +41,7 @@ export function MasFotos({
   drive,
   desde,
 }: {
-  /** Uno (noticias) o varios (actividades), cada uno con su botón. */
+  /** Uno (noticias) o varios (actividades), cada uno con su botón. Facebook o Instagram. */
   facebook?: string | string[] | null;
   drive?: string | null;
   /** La fecha desde la que cuentan los tres meses de Drive. */
@@ -47,11 +57,23 @@ export function MasFotos({
 
   return (
     <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 16 }}>
-      {enFacebook.map((url, i) => (
-        <Button key={url} href={url} target="_blank" rel="noopener noreferrer" icon={<FacebookFilled />}>
-          Ver más fotos en Facebook{enFacebook.length > 1 && ` (${i + 1})`}
-        </Button>
-      ))}
+      {enFacebook.map((url) => {
+        const instagram = esInstagram(url);
+        // Numerados por red: «Facebook (1)», «Facebook (2)», «Instagram»
+        const deLaRed = enFacebook.filter((u) => esInstagram(u) === instagram);
+        return (
+          <Button
+            key={url}
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            icon={instagram ? <InstagramFilled /> : <FacebookFilled />}
+          >
+            Ver más fotos en {instagram ? "Instagram" : "Facebook"}
+            {deLaRed.length > 1 && ` (${deLaRed.indexOf(url) + 1})`}
+          </Button>
+        );
+      })}
       {conDrive && (
         <>
           <Button icon={<GoogleOutlined />} onClick={() => setAvisoAbierto(true)}>

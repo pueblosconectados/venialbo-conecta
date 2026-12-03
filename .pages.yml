@@ -371,10 +371,11 @@ content:
         description: Opcional. El enlace del vídeo, tal cual lo da YouTube al compartir.
         type: string
       - name: album_facebook
-        label: Álbumes o publicaciones en Facebook
+        label: Álbumes o publicaciones en Facebook o Instagram
         description: >-
-          Opcional. Hasta 4 enlaces, cada uno con su botón en la ficha. Quien no tenga
-          Facebook no los podrá ver; para eso está el de Drive.
+          Opcional. Hasta 4 enlaces, cada uno con su botón en la ficha («Ver más fotos en
+          Facebook» o «en Instagram», según el enlace). Quien no tenga esas redes no los
+          podrá ver; para eso está el de Drive.
         type: string
         list:
           max: 4
