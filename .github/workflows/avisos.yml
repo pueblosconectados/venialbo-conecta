@@ -51,9 +51,26 @@ jobs:
       - run: npm ci
         working-directory: avisos
 
+      # Tras una publicación, el contenido es el del commit que se ha publicado, no el
+      # de main: si entre medias se ha guardado algo, su publicación aún no ha
+      # terminado y el enlace del aviso daría 404. Lo avisará la pasada de esa
+      # publicación. Los scripts y notificados.json sí son los de main, para no avisar
+      # dos veces de lo que ya apuntó otra pasada. `git restore` también quita lo que
+      # no existía en ese commit.
+      - name: Contenido de lo publicado
+        if: github.event_name == 'workflow_run'
+        env:
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          git fetch --depth=1 origin "$SHA"
+          git restore --source="$SHA" -- web-static/content
+
       # Lo publicado y vigente, igual que en la web. build-content no necesita
       # dependencias: no hace falta el npm ci de web-static
       - run: node web-static/scripts/build-content.mjs > /dev/null
+
+      # Para que el pull --rebase de después no tropiece con el contenido cambiado
+      - run: git restore -- web-static/content
 
       - name: Enviar
         env:
