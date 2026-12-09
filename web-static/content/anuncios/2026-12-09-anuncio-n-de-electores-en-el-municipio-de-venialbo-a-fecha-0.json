@@ -2,6 +2,7 @@
   "titulo": "Anuncio nº de electores en el municipio de Venialbo, a fecha 01-11-2026 (oficina del censo electoral)",
   "tipo": "informacion",
   "descripcion": "Publicado por el Ayuntamiento en su [sede electrónica](https://venialbo.sedelectronica.es/board). El documento, aquí abajo.",
+  "imagen_url": "/media/imagenes/screenshot-20261209-170502-drive.jpg",
   "documentos": [
     {
       "archivo": "/media/documentos/anuncio-n-de-electores-en-el-municipio-de-venialbo-a-fecha-0-d1517a50.pdf",
@@ -9,6 +10,6 @@
     }
   ],
   "fecha_publicacion": "2026-12-09T17:00",
-  "fecha_caducidad": "",
-  "activo": false
+  "fecha_caducidad": "2027-01-09",
+  "activo": true
 }
