@@ -1,0 +1,10 @@
+{
+  "nombre": "Luis Miguel",
+  "categoria_negocio": "Albañilería y construcción.",
+  "descripcion": "Construcción y reformas.",
+  "direccion": "Venialbo",
+  "telefono": "980573168",
+  "telefono_movil": "669907746",
+  "horario": "De lunes a viernes",
+  "activo": false
+}
