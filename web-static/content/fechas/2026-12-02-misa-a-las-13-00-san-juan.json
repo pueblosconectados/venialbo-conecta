@@ -1,6 +1,6 @@
 {
   "nombre": "Misa a las 12:00. San Juan.",
   "fecha": "2026-12-27",
-  "anual": false,
+  "anual": true,
   "activa": true
 }
