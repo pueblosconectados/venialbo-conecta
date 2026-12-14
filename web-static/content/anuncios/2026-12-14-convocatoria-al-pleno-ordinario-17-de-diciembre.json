@@ -1,0 +1,15 @@
+{
+  "titulo": "Convocatoria al Pleno ordinario 17 de diciembre",
+  "tipo": "informacion",
+  "imagen_url": "/media/imagenes/screenshot-20261214-162025-chrome.jpg",
+  "documentos": [
+    {
+      "archivo": "/media/documentos/convocatoria-al-pleno.pdf",
+      "titulo": "Convocatoria al Pleno ordinario"
+    }
+  ],
+  "fecha_publicacion": "2026-12-14T16:28",
+  "fecha_caducidad": "2026-12-17",
+  "hora_caducidad": "21:10",
+  "activo": true
+}
