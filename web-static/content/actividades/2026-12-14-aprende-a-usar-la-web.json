@@ -1,0 +1,13 @@
+{
+  "titulo": "Aprende a usar la Web",
+  "fecha": "2026-12-14",
+  "fecha_fin": "2026-12-15",
+  "hora": "18:30",
+  "hora_fin": "20:00",
+  "categoria": "formacion",
+  "organiza": "web-static/content/servicios/centro-asociado-al-programa-cyl-digital.json",
+  "destacada": true,
+  "activa": true,
+  "novedad_hasta": "2026-12-15",
+  "imagen_url": "/media/imagenes/cartel-cursos-usp-web.jpg"
+}
