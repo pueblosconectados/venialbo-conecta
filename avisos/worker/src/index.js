@@ -64,7 +64,7 @@
 // No se guardan IPs, fechas ni nada que no sea la suscripción.
 
 import { webhookTally } from "./tally.js";
-import { enviarResumen, horaMadrid, resumenSemanal } from "./resumen.js";
+import { enviarResumen, horaMadrid, resumenDelLunes, resumenSemanal } from "./resumen.js";
 import { vigilar } from "./vigilancia.js";
 import { webhookTelegram } from "./comandos.js";
 import { revisarPublicaciones } from "./publicaciones.js";
@@ -371,7 +371,7 @@ export default {
   },
 
   // Un solo cron, cada 5 minutos (el plan gratuito da pocos por cuenta). La vigilancia
-  // corre siempre; el resumen, solo en el de las 9:00 en punto de un lunes en Madrid.
+  // corre siempre; el resumen, los lunes de 9:00 a 9:55 en Madrid hasta que salga.
   // Así tampoco hay que tocar nada con el cambio de hora.
   async scheduled(controller, env, ctx) {
     const momento = new Date(controller.scheduledTime);
@@ -379,7 +379,7 @@ export default {
     ctx.waitUntil(revisarPublicaciones(env));
     const esLunes = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Madrid", weekday: "short" }).format(momento) === "Mon";
     const enPunto = momento.getUTCMinutes() === 0;
-    if (esLunes && horaMadrid(momento) === 9 && enPunto) ctx.waitUntil(enviarResumen(env));
+    if (esLunes && horaMadrid(momento) === 9) ctx.waitUntil(resumenDelLunes(env, momento));
     // Los avisos push de lo publicado de noche. El cron de avisos.yml se queda de respaldo
     // (si el token caduca, publicaciones.js no lo ve, pero /renovaciones sí): pasar dos
     // veces no avisa dos veces, porque la segunda ya lo encuentra en notificados.json

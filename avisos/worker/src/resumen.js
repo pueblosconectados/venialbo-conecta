@@ -11,6 +11,12 @@
 // Las cifras son aproximadas: quien lleva bloqueador no cuenta, y Cloudflare guarda solo
 // una de cada 10 cargas y multiplica (sampleInterval, mirado el 2026-10-29): por eso todo
 // acaba en 0. El mensaje lo dice al final.
+//
+// A veces la API contesta con cifras imposibles: el 2026-12-14 a las 9:00 dio 5000
+// páginas, 0 visitas y «1 de cada 1250» para una semana que, consultada un rato después,
+// tenía 1852 páginas y 702 visitas sin muestreo. No es la semana, es la consulta. Por eso
+// el lunes se reintenta cada 5 minutos hasta las 10:00, y solo el último intento manda
+// lo que haya, con un aviso (`resumenDelLunes`).
 
 import { aTelegram, escapaHtml } from "./telegram.js";
 
@@ -19,6 +25,11 @@ const WEB = "https://venialboconecta.es";
 const DIA = 24 * 60 * 60 * 1000;
 const porcentaje = (parte, total) => (total ? Math.round((parte / total) * 100) : 0);
 const PAGINAS = 5;
+// Lo normal es 1 o 10; 1250 fue la consulta rota
+const MUESTREO_RARO = 100;
+const ENVIADO = (fecha) => `resumen:enviado:${fecha}`;
+
+export class CifrasRaras extends Error {}
 
 // ── Las fechas, en hora de Madrid ────────────────────────────────────────────
 
@@ -362,7 +373,8 @@ const seccionDe = (ruta) => `/${ruta.split("/")[1] ?? ""}`;
 // Lo que no cuenta como sección: la portada va aparte, y lo demás no es contenido
 const NO_SECCION = new Set(["/", "/buscar", "/borrador", "/privacidad"]);
 
-export const resumenSemanal = async (env, { ahora = new Date(), enCurso = false } = {}) => {
+// `exigente`: con cifras imposibles, falla en vez de contarlas (para reintentar luego)
+export const resumenSemanal = async (env, { ahora = new Date(), enCurso = false, exigente = false } = {}) => {
   const semana = semanas(ahora, enCurso);
   const datos = await consultar(env, semana);
 
@@ -370,6 +382,8 @@ export const resumenSemanal = async (env, { ahora = new Date(), enCurso = false 
   const vistas = datos.total[0]?.count ?? 0;
   const visitasAntes = datos.previa[0]?.sum.visits ?? 0;
   const muestreo = Math.round(datos.total[0]?.avg?.sampleInterval ?? 1);
+  const raras = vistas > 0 && (visitas === 0 || muestreo > MUESTREO_RARO);
+  if (raras && exigente) throw new CifrasRaras(`${vistas} páginas, ${visitas} visitas, 1 de cada ${muestreo}`);
 
   const lineas = [`📊 <b>Resumen de la semana</b>\n${rotulo(semana)}${enCurso ? " (en curso)" : ""}`];
 
@@ -487,7 +501,9 @@ export const resumenSemanal = async (env, { ahora = new Date(), enCurso = false 
 
   const avisos = await suscriptores(env);
   lineas.push(`🔔 ${n(avisos)} ${avisos === 1 ? "dispositivo" : "dispositivos"} con los avisos activados`);
-  if (muestreo > 1) {
+  if (raras) {
+    lineas.push("<i>⚠️ Cloudflare ha dado cifras que no cuadran (visitas a 0 o un muestreo muy alto). Probad /visitas dentro de un rato.</i>");
+  } else if (muestreo > 1) {
     lineas.push(`<i>ℹ️ Cifras aproximadas: Cloudflare cuenta 1 de cada ${muestreo} cargas y multiplica.</i>`);
   }
 
@@ -500,4 +516,20 @@ export const enviarResumen = async (env, opciones) => {
   const texto = await resumenSemanal(env, opciones);
   if (!(await aTelegram(env, texto, BOTONES))) throw new Error("Telegram no aceptó el resumen");
   return texto;
+};
+
+// El del lunes, desde el cron: de 9:00 a 9:55, cada 5 minutos hasta que salga. Las
+// cifras raras o un fallo de Cloudflare o Telegram dejan el intento para la siguiente
+// pasada; la de las 9:55 manda lo que haya.
+export const resumenDelLunes = async (env, momento) => {
+  const clave = ENVIADO(fechaMadrid(momento));
+  if (await env.ESTADO.get(clave)) return;
+  const ultimo = momento.getUTCMinutes() >= 55;
+  try {
+    await enviarResumen(env, { ahora: momento, exigente: !ultimo });
+  } catch (e) {
+    console.warn(`Resumen de visitas${ultimo ? "" : ", se reintenta en 5 minutos"}: ${e.message}`);
+    return;
+  }
+  await env.ESTADO.put(clave, "1", { expirationTtl: 8 * DIA / 1000 });
 };
