@@ -7,10 +7,6 @@
   "destacada": false,
   "activa": true,
   "novedad_hasta": "2026-12-20",
-  "contenido": "Para apuntarse [aquí](https://forms.gle/pdEzhSJJuiH73Msm8).",
-  "galeria": [
-    {
-      "imagen": "/media/imagenes/santa-claus.jpg"
-    }
-  ]
+  "imagen_url": "/media/imagenes/santa-claus.jpg",
+  "contenido": "Para apuntarse [aquí](https://forms.gle/pdEzhSJJuiH73Msm8)."
 }
