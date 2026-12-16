@@ -1,6 +1,7 @@
 {
-  "nombre": "Fiesta Local",
+  "nombre": "San Juan",
   "fecha": "2027-12-27",
   "anual": false,
+  "nota": "Fiesta Local",
   "activa": true
 }
