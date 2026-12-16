@@ -458,7 +458,8 @@ content:
         description: >-
           Márcala si cae siempre el mismo día (el patrón, un festivo fijo): sale en el
           calendario cada año desde el de «Fecha». Si cambia de día cada año, como unas
-          fiestas que van por fin de semana, déjala sin marcar y crea una cada año.
+          fiestas que van por fin de semana, déjala sin marcar y crea una cada año. Las que
+          no la llevan marcada se borran solas la noche después de pasar.
         type: boolean
         default: false
       - name: nota

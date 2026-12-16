@@ -1,0 +1,61 @@
+name: Borrar las fechas señaladas pasadas
+
+# Cada noche borra del repositorio, y por tanto del CMS y de la web, las fechas señaladas
+# que ya han pasado y no son de todos los años (avisos/limpiar-fechas.mjs). Si no hay
+# ninguna, ni commitea ni publica.
+on:
+  schedule:
+    # 1:17 UTC (2:17 o 3:17 en Madrid): ya es el día siguiente todo el año. Si GitHub lo
+    # retrasa, da igual. El minuto raro, porque a las en punto va cargado.
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  # Para lanzar la publicación: un push hecho con el GITHUB_TOKEN no lanza otros workflows
+  actions: write
+
+concurrency:
+  group: limpiar-fechas
+  cancel-in-progress: false
+
+jobs:
+  limpiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      # Si el CMS guarda algo entre medias, el push se rechaza: se parte de lo último de
+      # main y se vuelve a mirar, por si lo que ha cambiado es una de estas fechas.
+      - name: Borrar las que han pasado
+        id: borrar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for intento in 1 2 3; do
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            node avisos/limpiar-fechas.mjs --borrar
+            git add -A -- web-static/content/fechas
+            if git diff --cached --quiet; then exit 0; fi
+            git commit --quiet -m "chore(fechas): borrar las fechas señaladas que ya han pasado"
+            if git push --quiet origin HEAD:main; then
+              echo "hecho=1" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          echo "GitHub no ha aceptado el push"
+          exit 1
+
+      - name: Publicar la web
+        if: steps.borrar.outputs.hecho == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run web-static-pages.yml --ref main
