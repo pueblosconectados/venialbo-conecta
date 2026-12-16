@@ -1,0 +1,10 @@
+{
+  "nombre": "Enzagas, distribuidor de Cepsa",
+  "tipo": "venta_reparto",
+  "descripcion": "Distribución de gas butano y propano a domicilio.",
+  "telefono": "980532982",
+  "web_url": "https://www.enzagas.com/pedidos",
+  "informacion_adicional": "El reparto se realiza cada 15 días sobre las 12:45 (horario aproximado) los miércoles. Para cualquier duda llamar por teléfono. ",
+  "activo": true,
+  "novedad_hasta": "2026-12-17"
+}
