@@ -1,6 +1,7 @@
 {
   "titulo": "Festividad de San Juan  - \"Baile del Niño\"",
   "nivel": "aviso",
+  "actividad": "web-static/content/actividades/2026-12-26-tardeo-en-multiusos-de-venialbo.json",
   "noticia": "web-static/content/noticias/2026-12-26-baile-del-nino.json",
   "fecha_caducidad": "2026-12-27",
   "hora_caducidad": "13:30",
