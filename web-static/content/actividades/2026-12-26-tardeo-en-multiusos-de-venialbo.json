@@ -6,5 +6,6 @@
   "organiza": "web-static/content/servicios/ayuntamiento-de-venialbo.json",
   "destacada": false,
   "activa": true,
+  "novedad_hasta": "2026-12-27",
   "imagen_url": "/media/imagenes/david-el-camba.jpg"
 }
