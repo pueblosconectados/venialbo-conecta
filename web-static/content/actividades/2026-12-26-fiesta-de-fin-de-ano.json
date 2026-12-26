@@ -1,0 +1,11 @@
+{
+  "titulo": "Fiesta de Fin de Año",
+  "fecha": "2027-01-01",
+  "hora": "01:00",
+  "categoria": "fiestas",
+  "organiza": "web-static/content/servicios/ayuntamiento-de-venialbo.json",
+  "destacada": false,
+  "activa": true,
+  "novedad_hasta": "2026-12-29",
+  "imagen_url": "/media/imagenes/baile-noche-vieja-2026.jpg"
+}
