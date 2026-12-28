@@ -1,8 +1,9 @@
 {
   "titulo": "El latido que cohesiona al pueblo",
   "fecha_publicacion": "2026-12-27T16:37",
-  "categoria": "web-static/content/categorias/otras.json",
+  "categoria": "web-static/content/categorias/fiestas.json",
   "destacada": false,
-  "activa": false,
+  "activa": true,
+  "imagen_url": "/media/imagenes/screenshot-20261228-024133-samsung-browser.jpg",
   "contenido": "Puedes ver la noticia de Enfoque Diario de Zamora [aquí](https://news.google.com/rss/articles/CBMidEFVX3lxTFA2ckJINV9EcUUxejdfNXhlQm5sa2hCcmFDSHpEbmFzNjRLSU54RVg1NTAtc3pjU0drUzdjdWNEMHNGcl9NVVlHNHE5SmpLNUFkclpJWjRKOVhObmNhckFtemRpNVllNEpCNjdUR3JnSmZmVnl1?oc=5).\n"
 }
