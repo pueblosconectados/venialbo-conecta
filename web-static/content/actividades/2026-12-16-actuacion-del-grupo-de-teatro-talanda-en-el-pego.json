@@ -8,5 +8,27 @@
   "activa": true,
   "novedad_hasta": "2026-12-19",
   "resumen": "El grupo de teatro Talanda actuará en El Pego con la obra: Mi tía y sus cosas. ",
-  "imagen_url": "/media/imagenes/mi-tia-y-sus-cosas-en-el-pego.jpeg"
+  "imagen_url": "/media/imagenes/mi-tia-y-sus-cosas-en-el-pego.jpeg",
+  "galeria": [
+    {
+      "imagen": "/media/imagenes/dsc9656.jpg",
+      "pie": "Mi tia y sus cosas en El Pego"
+    },
+    {
+      "imagen": "/media/imagenes/dsc9663.jpg",
+      "pie": "Mi tía y sus cosas en El Pego"
+    },
+    {
+      "imagen": "/media/imagenes/dsc9705.jpg",
+      "pie": "Mi tía y sus cosas en El Pego"
+    },
+    {
+      "imagen": "/media/imagenes/dsc9771.jpg",
+      "pie": "Mi tía y sus cosas en El Pego"
+    }
+  ],
+  "album_facebook": [
+    "https://www.facebook.com/AVAE.Venialbo/posts/pfbid0dSTPxLrMaPzkpjrWxpGRYZdUVTBP8qzgSYFzRREM9mYZ2RYX73mNikNLpZQpdN8kl"
+  ],
+  "album_drive": "https://drive.google.com/drive/folders/1H-dQZ3QpHdHjUl_HpTDybR4c6pSEvaD7?usp=sharing"
 }
