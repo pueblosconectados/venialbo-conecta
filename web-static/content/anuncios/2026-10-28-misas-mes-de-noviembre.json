@@ -1,8 +1,8 @@
 {
-  "titulo": "Misas mes de diciembre",
+  "titulo": "Misas mes de enero",
   "tipo": "informacion",
-  "imagen_url": "/media/imagenes/misas-mes-de-diciembre.jpg",
-  "fecha_publicacion": "2026-12-02T10:56",
-  "fecha_caducidad": "2026-12-28",
+  "imagen_url": "/media/imagenes/misas-enero.jpg",
+  "fecha_publicacion": "2026-12-31T10:56",
+  "fecha_caducidad": "2027-01-31",
   "activo": true
 }
