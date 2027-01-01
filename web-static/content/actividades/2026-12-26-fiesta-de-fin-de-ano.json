@@ -2,6 +2,7 @@
   "titulo": "Fiesta de Fin de Año",
   "fecha": "2027-01-01",
   "hora": "01:00",
+  "hora_fin": "22:06",
   "categoria": "fiestas",
   "organiza": "web-static/content/servicios/ayuntamiento-de-venialbo.json",
   "destacada": false,
